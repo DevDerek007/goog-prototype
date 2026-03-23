@@ -1,156 +1,242 @@
 "use client";
 
-import Link from "next/link";
-import { UserCircleIcon, Cog8ToothIcon, PlusIcon, DocumentTextIcon, ChartBarIcon } from "@heroicons/react/24/solid";
-import { motion } from "framer-motion";
+import { useCallback } from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { MapIcon, TrophyIcon, SparklesIcon } from "@heroicons/react/24/solid";
+import { useGame } from "@/lib/store";
+import LevelNode from "@/components/LevelNode";
+import LevelModal from "@/components/LevelModal";
+import AuraAvatar from "@/components/AuraAvatar";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { Tooltip } from "@/components/ui/tooltip";
 
 export default function Dashboard() {
-  const containerVars: any = {
-    hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.1 } }
-  };
+  const router = useRouter();
+  const { state, dispatch } = useGame();
+  const currentBiome = state.biomes.find((b) => b.id === state.currentBiomeId);
+  const selectedLevel = currentBiome?.levels.find((l) => l.id === state.selectedLevelId);
 
-  const itemVars: any = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300 } }
-  };
+  const handleSelectLevel = useCallback(
+    (levelId: string) => dispatch({ type: "SELECT_LEVEL", levelId }),
+    [dispatch]
+  );
+  const handleCloseModal = useCallback(
+    () => dispatch({ type: "CLOSE_LEVEL_MODAL" }),
+    [dispatch]
+  );
+  const handleStartBattle = useCallback(
+    (levelId: string) => {
+      dispatch({ type: "START_BATTLE", levelId });
+      router.push("/quest");
+    },
+    [dispatch, router]
+  );
+
+  if (!currentBiome) return null;
+
+  const completedCount = currentBiome.levels.filter((l) => l.status === "completed").length;
+  const totalCount = currentBiome.levels.length;
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-900 pb-24">
-      
-      {/* Top Header */}
-      <motion.div 
-        initial={{ y: -50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="w-full p-6 flex items-center justify-between bg-slate-800/90 backdrop-blur-md border-b border-slate-700 sticky top-0 z-20 shadow-md"
-      >
-        <div className="flex items-center gap-3">
-          <motion.div 
-            whileHover={{ rotate: 15 }}
-            className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center border-b-[3px] border-green-700 shadow-lg"
-          >
-            <span className="font-black text-xl text-white">D</span>
-          </motion.div>
-          <div>
-            <h2 className="text-white font-bold text-lg leading-tight">Derek</h2>
-            <div className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-              <span className="text-green-400 text-xs font-bold uppercase tracking-wider items-center gap-1">Lvl 12 Scholar</span>
-            </div>
-          </div>
-        </div>
-        
-        <div className="flex items-center gap-3">
-          <motion.div 
-            whileHover={{ scale: 1.05 }}
-            className="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-inner"
-          >
-            <div className="w-4 h-4 rounded-full bg-yellow-500 animate-pulse"></div>
-            <span className="text-yellow-500 font-bold text-sm">450</span>
-          </motion.div>
-          <motion.button 
-            whileHover={{ rotate: 90 }}
-            className="w-10 h-10 bg-slate-700 rounded-xl flex items-center justify-center hover:bg-slate-600 transition-colors"
-          >
-            <Cog8ToothIcon className="w-6 h-6 text-slate-300" />
-          </motion.button>
-        </div>
-      </motion.div>
+    <div className="flex flex-col lg:flex-row h-screen bg-slate-950 overflow-hidden font-sans">
+      {/* ─── LEFT: DUNGEON MAP ─── */}
+      <div className="flex-1 relative overflow-hidden">
+        {/* Animated BG layers */}
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-indigo-950/30 to-slate-950" />
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/black-scales.png')] opacity-20 pointer-events-none" />
+        <div className="absolute top-1/4 left-1/3 w-96 h-96 bg-indigo-500/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
 
-      <motion.div 
-        variants={containerVars}
-        initial="hidden"
-        animate="show"
-        className="p-6 flex flex-col gap-8"
-      >
-        
-        {/* Call to Action: Upload Material */}
-        <motion.section variants={itemVars}>
-          <h3 className="text-xl font-bold text-white mb-4">Start a New Quest</h3>
-          <motion.div 
-            whileHover={{ scale: 1.02, backgroundColor: "rgb(30 41 59)", borderColor: "#22C55E", boxShadow: "0 10px 25px -5px rgba(34,197,94,0.15)" }}
-            whileTap={{ scale: 0.98 }}
-            className="w-full bg-dashed border-4 border-dashed border-slate-700 bg-slate-800/50 rounded-3xl p-8 flex flex-col items-center justify-center text-center transition-all cursor-pointer group"
-          >
-            <motion.div 
-              whileHover={{ rotate: 90 }}
-              className="w-16 h-16 bg-slate-700 rounded-2xl flex items-center justify-center mb-4 group-hover:bg-green-500 transition-colors shadow-lg"
+        {/* Top Header */}
+        <div className="absolute top-0 left-0 right-0 z-20 p-6 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <motion.div
+              animate={{ rotate: [0, 5, -5, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(99,102,241,0.3)] border-b-4 border-indigo-800"
             >
-              <PlusIcon className="w-8 h-8 text-white" />
+              {currentBiome.icon}
             </motion.div>
-            <h4 className="text-white font-bold text-lg mb-1 group-hover:text-green-400 transition-colors">Upload Study Material</h4>
-            <p className="text-slate-400 text-sm font-medium">PDF, Word, or Text Files</p>
-          </motion.div>
-        </motion.section>
-
-        {/* Current Active Quests */}
-        <motion.section variants={itemVars}>
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xl font-bold text-white">Active Quests</h3>
-            <motion.span whileHover={{ scale: 1.05 }} className="text-sm font-bold text-blue-400 hover:text-blue-300 cursor-pointer">View All</motion.span>
-          </div>
-          
-          <div className="flex flex-col gap-4">
-            
-            <Link href="/quest">
-              <motion.div 
-                whileHover={{ scale: 1.02, translateX: 5, borderColor: "#3B82F6", boxShadow: "0 4px 20px -5px rgba(59,130,246,0.3)" }}
-                whileTap={{ scale: 0.98 }}
-                className="bg-slate-800 border-2 border-slate-700/80 rounded-3xl p-5 transition-all flex items-center justify-between group overflow-hidden relative"
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500 rounded-full blur-[80px] opacity-0 group-hover:opacity-20 transition-opacity"></div>
-                
-                <div className="flex items-center gap-4 relative z-10">
-                  <div className="w-14 h-14 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center border-b-4 border-blue-700 shadow-md">
-                    <DocumentTextIcon className="w-7 h-7 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-white font-bold text-lg leading-tight group-hover:text-blue-300 transition-colors">Biology Chapter 4</h4>
-                    <p className="text-slate-400 text-sm font-medium">Cellular Respiration</p>
-                  </div>
-                </div>
-                <div className="flex flex-col items-end gap-2 relative z-10">
-                  <span className="text-green-400 font-bold text-sm">60% Complete</span>
-                  <div className="w-20 h-3 bg-slate-900 rounded-full overflow-hidden shadow-inner">
-                    <motion.div 
-                      initial={{ width: 0 }}
-                      animate={{ width: "60%" }}
-                      transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-                      className="h-full bg-gradient-to-r from-green-400 to-green-500 rounded-full"
-                    />
-                  </div>
-                </div>
-              </motion.div>
-            </Link>
-
-          </div>
-        </motion.section>
-
-      </motion.div>
-
-      {/* Bottom Navigation */}
-      <motion.div 
-        initial={{ y: 100 }}
-        animate={{ y: 0 }}
-        transition={{ type: "spring", stiffness: 200, damping: 20 }}
-        className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-slate-800/90 backdrop-blur-lg border-t border-slate-700 p-4 pb-8 flex items-center justify-around z-30 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.5)]"
-      >
-        <motion.button whileHover={{ scale: 1.1 }} className="flex flex-col items-center gap-1 group">
-          <div className="w-12 h-12 bg-green-500/20 rounded-2xl flex items-center justify-center">
-            <UserCircleIcon className="w-7 h-7 text-green-500" />
-          </div>
-          <span className="text-xs font-bold text-green-500">Home</span>
-        </motion.button>
-        <Link href="/report">
-          <motion.button whileHover={{ scale: 1.1 }} className="flex flex-col items-center gap-1 group">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center group-hover:bg-slate-700 transition-colors">
-              <ChartBarIcon className="w-7 h-7 text-slate-400 group-hover:text-white transition-colors" />
+            <div>
+              <h1 className="text-white font-black text-2xl lg:text-3xl tracking-tight">{currentBiome.name}</h1>
+              <p className="text-indigo-400/60 text-xs font-bold uppercase tracking-[0.2em]">{currentBiome.subtitle}</p>
             </div>
-            <span className="text-xs font-bold text-slate-400 group-hover:text-white transition-colors">Report</span>
-          </motion.button>
-        </Link>
-      </motion.div>
+          </div>
 
+          <Badge variant="glow" className="px-5 py-2.5">
+            <MapIcon className="w-4 h-4 mr-1" />
+            <span className="font-black">{completedCount}/{totalCount}</span>
+            <span className="text-slate-500 ml-1.5">Explored</span>
+          </Badge>
+        </div>
+
+        {/* SVG Path Connections */}
+        <svg className="absolute inset-0 w-full h-full z-10 pointer-events-none">
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          {currentBiome.levels.map((level) =>
+            level.connectsTo.map((targetId) => {
+              const target = currentBiome.levels.find((l) => l.id === targetId);
+              if (!target) return null;
+              const isRevealed = level.status !== "locked" || target.status !== "locked";
+              const isCompleted = level.status === "completed" && target.status !== "locked";
+              return (
+                <line
+                  key={`${level.id}-${targetId}`}
+                  x1={`${level.x}%`} y1={`${level.y}%`}
+                  x2={`${target.x}%`} y2={`${target.y}%`}
+                  stroke={isCompleted ? "#22c55e" : isRevealed ? "#475569" : "#1e293b"}
+                  strokeWidth={isCompleted ? 4 : isRevealed ? 2.5 : 1}
+                  strokeDasharray={isCompleted ? "0" : "10 6"}
+                  filter={isCompleted ? "url(#glow)" : ""}
+                  className="transition-all duration-700"
+                />
+              );
+            })
+          )}
+        </svg>
+
+        {/* Level Nodes */}
+        <div className="absolute inset-0 z-10">
+          {currentBiome.levels.map((node) => (
+            <LevelNode key={node.id} node={node} onSelect={handleSelectLevel} />
+          ))}
+        </div>
+
+        {/* Bottom Biome Selector */}
+        <div className="absolute bottom-0 left-0 right-0 z-20 p-6">
+          <div className="flex items-center gap-3 justify-center">
+            {state.biomes.map((biome) => (
+              <Tooltip key={biome.id} content={biome.isUnlocked ? biome.subtitle : "Locked 🔒"}>
+                <Button
+                  variant={biome.id === state.currentBiomeId ? "default" : biome.isUnlocked ? "outline" : "ghost"}
+                  size="default"
+                  onClick={() => biome.isUnlocked && dispatch({ type: "SET_BIOME", biomeId: biome.id })}
+                  disabled={!biome.isUnlocked}
+                  className={`gap-2 ${!biome.isUnlocked ? "opacity-30" : ""}`}
+                >
+                  <span className="text-lg">{biome.icon}</span>
+                  <span className="hidden lg:inline">{biome.name}</span>
+                  {!biome.isUnlocked && <span className="text-xs">🔒</span>}
+                </Button>
+              </Tooltip>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ─── RIGHT: HERO PANEL ─── */}
+      <div className="hidden lg:flex w-[380px] bg-slate-900/95 backdrop-blur-xl border-l-2 border-slate-800/80 flex-col p-6 overflow-y-auto shrink-0 shadow-[-20px_0_60px_rgba(0,0,0,0.5)]">
+        {/* Hero Card */}
+        <Card className="mb-6 border-indigo-500/20 bg-gradient-to-br from-slate-800/80 to-indigo-950/30">
+          <CardContent className="p-5">
+            <div className="flex items-center gap-4 mb-5">
+              <motion.div
+                whileHover={{ rotate: [0, -5, 5, 0], scale: 1.05 }}
+                className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-2xl flex items-center justify-center text-3xl border-b-4 border-indigo-800 shadow-[0_0_25px_rgba(99,102,241,0.3)]"
+              >
+                {state.hero.icon}
+              </motion.div>
+              <div>
+                <h3 className="text-white font-black text-lg">{state.profile.alias}</h3>
+                <Badge variant="default">Lvl {state.hero.level} {state.hero.name}</Badge>
+              </div>
+            </div>
+
+            {/* HP */}
+            <div className="mb-3">
+              <div className="flex justify-between text-xs font-bold mb-1.5">
+                <span className="text-red-400">❤️ HP</span>
+                <span className="text-slate-400">{state.hero.currentHP}/{state.hero.maxHP}</span>
+              </div>
+              <Progress value={state.hero.currentHP} max={state.hero.maxHP} variant="health" />
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-3 gap-2 mt-4">
+              <Card className="p-3 text-center border-yellow-500/20">
+                <span className="text-yellow-400 text-xs">⭐</span>
+                <p className="text-white font-black text-sm">{state.profile.xp.toLocaleString()}</p>
+                <p className="text-slate-500 text-[9px] font-black uppercase tracking-wider">XP</p>
+              </Card>
+              <Card className="p-3 text-center border-blue-500/20">
+                <span className="text-blue-400 text-xs">⚔️</span>
+                <p className="text-white font-black text-sm">{state.hero.attack}</p>
+                <p className="text-slate-500 text-[9px] font-black uppercase tracking-wider">ATK</p>
+              </Card>
+              <Card className="p-3 text-center border-purple-500/20">
+                <span className="text-purple-400 text-xs">📜</span>
+                <p className="text-white font-black text-sm">{state.profile.loreFragments.length}</p>
+                <p className="text-slate-500 text-[9px] font-black uppercase tracking-wider">Lore</p>
+              </Card>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* XP Progress */}
+        <Card className="mb-6">
+          <CardContent className="p-5">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center gap-2">
+                <TrophyIcon className="w-5 h-5 text-yellow-500" />
+                <span className="text-white font-black text-sm">Total XP</span>
+              </div>
+              <span className="text-yellow-400 font-black text-lg">{state.profile.xp.toLocaleString()}</span>
+            </div>
+            <Progress value={state.profile.xp % 5000} max={5000} variant="xp" />
+            <p className="text-slate-500 text-xs font-bold mt-2 text-right">{5000 - (state.profile.xp % 5000)} XP to next level</p>
+          </CardContent>
+        </Card>
+
+        {/* Lore Fragments */}
+        <Card className="mb-6">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-xs text-slate-500 uppercase tracking-[0.2em]">Lore Fragments</CardTitle>
+          </CardHeader>
+          <CardContent className="pt-0">
+            <div className="flex flex-wrap gap-2">
+              {state.profile.loreFragments.map((frag) => (
+                <Badge key={frag.id} variant="default">📜 {frag.name}</Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Aura Companion */}
+        <Card className="mt-auto border-indigo-500/20">
+          <CardContent className="p-5">
+            <div className="flex items-center gap-3 mb-3">
+              <AuraAvatar size="sm" mode="idle" />
+              <div>
+                <h3 className="text-white font-black text-sm">Aura</h3>
+                <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest">AI Guide</p>
+              </div>
+              <SparklesIcon className="w-5 h-5 text-yellow-400 ml-auto" />
+            </div>
+            <p className="text-indigo-200/80 text-xs font-medium italic leading-relaxed">
+              &quot;Choose a level on the map to begin your quest, Scholar. Each enemy guards knowledge you must claim!&quot;
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* ─── LEVEL MODAL ─── */}
+      <AnimatePresence>
+        {state.showLevelModal && selectedLevel && (
+          <LevelModal level={selectedLevel} onClose={handleCloseModal} onStart={handleStartBattle} />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
