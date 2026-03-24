@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import {
   HeartIcon, StarIcon, ChevronLeftIcon,
   SparklesIcon, ShieldCheckIcon,
@@ -70,33 +70,33 @@ export default function Quest() {
     }
   }, []);// eslint-disable-line react-hooks/exhaustive-deps
 
-  const handleCorrect = useCallback(() => {
+  const handleCorrect = () => {
     if (!stage) return;
     dispatch({ type: "ANSWER_CHALLENGE_CORRECT", xp: stage.xpReward });
-  }, [stage, dispatch]);
+  };
 
-  const handleWrong = useCallback(() => {
+  const handleWrong = () => {
     if (!stage) return;
     dispatch({ type: "ANSWER_CHALLENGE_WRONG", hpLoss: stage.hpDamageOnFail });
-  }, [stage, dispatch]);
+  };
 
-  const handleNextStage = useCallback(() => dispatch({ type: "NEXT_STAGE" }), [dispatch]);
-  const handleDismissTransition = useCallback(() => dispatch({ type: "HIDE_STAGE_TRANSITION" }), [dispatch]);
-  const handleClearFeedback = useCallback(() => dispatch({ type: "CLEAR_FEEDBACK" }), [dispatch]);
+  const handleNextStage = () => dispatch({ type: "NEXT_STAGE" });
+  const handleDismissTransition = () => dispatch({ type: "HIDE_STAGE_TRANSITION" });
+  const handleClearFeedback = () => dispatch({ type: "CLEAR_FEEDBACK" });
 
-  const handleUseAbility = useCallback(() => {
+  const handleUseAbility = () => {
     if (!abilityUsed && stage) {
       dispatch({ type: "USE_ABILITY" });
       dispatch({ type: "SET_AURA_MESSAGE", message: stage.narration });
     }
-  }, [abilityUsed, stage, dispatch]);
+  };
 
-  const handleDismissReward = useCallback(() => {
+  const handleDismissReward = () => {
     if (currentLevel) dispatch({ type: "COMPLETE_LEVEL", levelId: currentLevel.id });
     dispatch({ type: "DISMISS_REWARD" });
     dispatch({ type: "RESET_QUEST" });
     router.push("/dashboard");
-  }, [dispatch, router, currentLevel]);
+  };
 
   const renderChallenge = () => {
     if (!stage) return null;
@@ -119,11 +119,11 @@ export default function Quest() {
   };
 
   return (
-    <div className={`flex flex-col lg:flex-row h-screen bg-slate-950 overflow-hidden relative font-sans transition-transform duration-100 ${showDamageFlash ? "animate-[shake_0.3s_ease-in-out]" : ""}`}>
+    <div className={`flex flex-col lg:flex-row h-screen bg-surface-base overflow-hidden relative font-sans transition-transform duration-100 ${showDamageFlash ? "animate-[shake_0.3s_ease-in-out]" : ""}`}>
 
       {/* ─── LEFT PANE ─── */}
       <div className="flex-[3] flex flex-col relative z-10 overflow-y-auto">
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/20 via-slate-950 to-slate-950 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-indigo-950/20 via-surface-base to-surface-base pointer-events-none" />
 
         {/* Top Bar */}
         <div className="flex items-center justify-between p-4 lg:p-6 relative z-10">
@@ -221,13 +221,16 @@ export default function Quest() {
       </div>
 
       {/* ─── RIGHT PANE ─── */}
-      <div className="hidden lg:flex w-[340px] bg-slate-900/95 backdrop-blur-xl border-l-2 border-slate-800 flex-col p-6 relative z-20 shadow-[-20px_0_60px_rgba(0,0,0,0.5)] shrink-0 overflow-y-auto">
+      <div className="hidden lg:flex w-[340px] bg-surface-base/95 backdrop-blur-2xl border-l-[3px] border-indigo-900/50 flex-col p-6 relative z-20 shadow-[-20px_0_60px_rgba(0,0,0,0.6)] shrink-0 overflow-y-auto custom-scrollbar">
         {/* Aura Companion */}
         <div className="flex items-center gap-3 mb-5">
-          <AuraAvatar size="sm" mode={lastAnswerCorrect === true ? "celebrate" : lastAnswerCorrect === false ? "think" : "idle"} />
+          <div className="relative">
+            <div className={`absolute inset-0 rounded-full blur-[10px] opacity-40 aura-pulse ${lastAnswerCorrect === true ? "bg-cyan-400" : lastAnswerCorrect === false ? "bg-plasma-500" : "bg-indigo-500"}`} />
+            <AuraAvatar size="sm" mode={lastAnswerCorrect === true ? "celebrate" : lastAnswerCorrect === false ? "think" : "idle"} />
+          </div>
           <div>
             <h3 className="text-white font-black text-sm">Aura the Guide</h3>
-            <Badge variant="outline">AI Companion</Badge>
+            <Badge className="bg-indigo-500/20 text-indigo-300 border-indigo-500/30">Tactical AI</Badge>
           </div>
         </div>
 
@@ -239,16 +242,16 @@ export default function Quest() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
             >
-              <Card className={`mb-5 ${
+              <Card className={`mb-5 border-[2px] shadow-lg relative overflow-hidden ${
                 lastAnswerCorrect === true
-                  ? "border-green-500/30 bg-green-900/20"
+                  ? "border-cyan-400/50 bg-cyan-900/20 shadow-[0_0_20px_rgba(6,182,212,0.2)]"
                   : lastAnswerCorrect === false
-                  ? "border-amber-500/30 bg-amber-900/20"
+                  ? "border-plasma-500/50 bg-plasma-900/20 shadow-[0_0_20px_rgba(217,70,239,0.2)]"
                   : "border-indigo-500/30 bg-indigo-900/20"
               }`}>
-                <CardContent className="p-4">
+                <CardContent className="p-4 relative z-10">
                   <p className={`text-sm font-medium leading-relaxed ${
-                    lastAnswerCorrect === true ? "text-green-200" : lastAnswerCorrect === false ? "text-amber-200" : "text-indigo-200"
+                    lastAnswerCorrect === true ? "text-cyan-200" : lastAnswerCorrect === false ? "text-plasma-200" : "text-indigo-200"
                   }`}>
                     <SparklesIcon className="w-4 h-4 text-yellow-400 inline mr-1.5" />
                     {lastAnswerCorrect === true
@@ -265,36 +268,36 @@ export default function Quest() {
 
         {/* Enemy Info */}
         {battle && (
-          <Card className="mb-5 border-red-500/20 bg-red-900/10">
+          <Card className="mb-5 border-plasma-500/30 bg-plasma-950/20 shadow-[0_0_20px_rgba(217,70,239,0.1)]">
             <CardContent className="p-4">
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-3xl">{battle.enemyIcon}</span>
+                <span className="text-3xl drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]">{battle.enemyIcon}</span>
                 <div>
-                  <p className="text-red-400 text-[10px] font-black uppercase tracking-widest">Enemy</p>
-                  <p className="text-white font-bold">{battle.enemyName}</p>
+                  <p className="text-plasma-400 text-[10px] font-black uppercase tracking-widest">Enemy</p>
+                  <p className="text-white font-black">{battle.enemyName}</p>
                 </div>
               </div>
-              <div className="flex justify-between text-xs font-bold mb-1.5">
-                <span className="text-red-400">HP</span>
-                <span className="text-slate-400">{battle.enemyHP}/{battle.enemyMaxHP}</span>
+              <div className="flex justify-between text-[10px] font-black uppercase tracking-widest mb-1.5">
+                <span className="text-plasma-400">HP</span>
+                <span className="text-plasma-100/70">{battle.enemyHP}/{battle.enemyMaxHP}</span>
               </div>
-              <Progress value={battle.enemyHP} max={battle.enemyMaxHP} variant="enemy" className="h-2" />
+              <Progress value={battle.enemyHP} max={battle.enemyMaxHP} variant="enemy" className="h-2 shadow-inner" />
             </CardContent>
           </Card>
         )}
 
         {/* Level Rewards */}
         {currentLevel && (
-          <Card className="mb-5">
+          <Card className="mb-5 border-yellow-500/20 bg-yellow-950/10">
             <CardContent className="p-4">
-              <p className="text-slate-500 text-[10px] font-black uppercase tracking-widest mb-2">Level Rewards</p>
+              <p className="text-yellow-500/70 text-[10px] font-black uppercase tracking-widest mb-2">Level Rewards</p>
               <div className="flex items-center gap-2">
-                <Badge variant="warning">
-                  <StarIcon className="w-3.5 h-3.5" />
+                <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/50">
+                  <StarIcon className="w-3.5 h-3.5 mr-1" />
                   {currentLevel.rewards.xp} XP
                 </Badge>
                 {currentLevel.rewards.loreFragment && (
-                  <Badge variant="default">📜 {currentLevel.rewards.loreFragment.name}</Badge>
+                  <Badge className="bg-cyan-500/20 text-cyan-400 border-cyan-500/50">📜 {currentLevel.rewards.loreFragment.name}</Badge>
                 )}
               </div>
             </CardContent>

@@ -41,7 +41,7 @@ export const MOCK_LORE_FRAGMENTS: LoreFragment[] = [
 
 export const DEFAULT_HERO: HeroState = {
   name: "Scholar",
-  icon: "🦍",
+  icon: "/Goog_Logo/Goog - logo.jpg",
   maxHP: 100,
   currentHP: 100,
   attack: HERO_BASE_ATTACK,

@@ -1,0 +1,35 @@
+
+> tmp-next@0.1.0 lint
+> eslint
+
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\dashboard\page.tsx
+  11:29  warning  'CardHeader' is defined but never used  @typescript-eslint/no-unused-vars
+  11:41  warning  'CardTitle' is defined but never used   @typescript-eslint/no-unused-vars
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\lore\page.tsx
+   15:8    warning  'Link' is defined but never used                                 @typescript-eslint/no-unused-vars
+  184:141  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  184:158  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\AuraChat.tsx
+  4:8  warning  'AuraAvatar' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\BattleScene3D.tsx
+  5:17  warning  'Text' is defined but never used         @typescript-eslint/no-unused-vars
+  5:29  warning  'Environment' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\RaidCard.tsx
+  64:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\TopNav.tsx
+  45:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\lib\ai-engine.ts
+  34:7  warning  'MOCK_PCG_LOGS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\lib\constants.ts
+  3:16  warning  'AdventureStage' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 12 problems (2 errors, 10 warnings)
+

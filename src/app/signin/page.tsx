@@ -50,7 +50,7 @@ export default function SignIn() {
                 <ChevronLeftIcon className="w-5 h-5" />
               </div>
             </Link>
-            <span className="text-4xl">🦍</span>
+            <img src="/Goog_Logo/Goog - logo.jpg" alt="Goog Logo" className="w-8 h-8 object-contain" />
           </div>
 
           {/* Desktop Back Button */}

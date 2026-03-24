@@ -9,16 +9,16 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Ascendant Learning — Local-First AI Education for ASEAN",
+  title: "Goog: AI-Powered Web-Based Learning Gamified Study Platform.",
   description:
     "Transform your study materials into epic boss battles. Powered by WebGPU local inference — no internet required. Join the ASEAN Creator Festival.",
   keywords: [
     "ASEAN education", "AI learning", "WebGPU", "offline learning",
     "gamified education", "procedural content generation", "mesh networking",
   ],
-  authors: [{ name: "Ascendant Learning Team" }],
+  authors: [{ name: "Goog Team" }],
   openGraph: {
-    title: "Ascendant Learning",
+    title: "Goog",
     description: "Local-First Web-AI for Agentic Adoption across ASEAN",
     type: "website",
   },

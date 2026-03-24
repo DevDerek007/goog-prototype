@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useContext, useReducer, type ReactNode } from "react";
-import type { GameState, GameAction, BattleState } from "./types";
+import type { GameState, GameAction, BattleState, Biome } from "./types";
 import {
   MOCK_QUESTS, MOCK_ABILITIES, MOCK_RAIDS, MOCK_PEERS,
   DEFAULT_PROFILE, DEFAULT_UPLOAD, UPLOAD_MESSAGES, COMBO_MAX,
-  TOTAL_STAGES, BIOMES, DEFAULT_HERO, HERO_BASE_ATTACK, ENEMY_ATTACK_BASE,
+  TOTAL_STAGES, BIOMES, DEFAULT_HERO, HERO_BASE_ATTACK, ENEMY_ATTACK_BASE, ENEMIES,
 } from "./constants";
 
 // ─── Initial State ───
@@ -73,14 +73,66 @@ function gameReducer(state: GameState, action: GameAction): GameState {
 
     // ─── Upload ───
     case "START_UPLOAD":
-      return { ...state, upload: { status: "uploading", step: 0, message: UPLOAD_MESSAGES[0], progress: 25 } };
+      return { ...state, upload: { status: "uploading", step: 0, message: UPLOAD_MESSAGES[0], progress: 10 } };
     case "ADVANCE_UPLOAD": {
       const nextStep = Math.min(state.upload.step + 1, UPLOAD_MESSAGES.length - 1);
-      const isComplete = nextStep >= UPLOAD_MESSAGES.length - 1;
-      return { ...state, upload: { status: isComplete ? "complete" : "uploading", step: nextStep, message: UPLOAD_MESSAGES[nextStep], progress: ((nextStep + 1) / UPLOAD_MESSAGES.length) * 100 } };
+      return { 
+        ...state, 
+        upload: { 
+          status: "uploading", 
+          step: nextStep, 
+          message: action.message || UPLOAD_MESSAGES[nextStep], 
+          progress: action.progress || ((nextStep + 1) / UPLOAD_MESSAGES.length) * 100 
+        } 
+      };
     }
-    case "COMPLETE_UPLOAD":
-      return { ...state, upload: { status: "complete", step: UPLOAD_MESSAGES.length - 1, message: UPLOAD_MESSAGES[UPLOAD_MESSAGES.length - 1], progress: 100 } };
+    case "SYNTHESIZE_REALM": {
+      const newBiomeId = `synthesized-${Date.now()}`;
+      const newBiome: Biome = {
+        id: newBiomeId,
+        name: action.displayName,
+        subtitle: `Generated from ${action.fileName}`,
+        icon: "✨",
+        color: "indigo",
+        bgPattern: "cubes",
+        isUnlocked: true,
+        levels: [
+          {
+            id: `${newBiomeId}-lvl1`,
+            name: "Initial Extraction",
+            description: "Begin your adventure into the logic of your lore.",
+            icon: "🧬",
+            status: "unlocked",
+            x: 20 + Math.random() * 60,
+            y: 20 + Math.random() * 60,
+            connectsTo: [],
+            enemy: ENEMIES.dragon, // Boss of the synthesis
+            rewards: { xp: 1000 },
+            stages: BIOMES[0].levels[0].stages, // Reuse biology stages for now as mock
+          }
+        ],
+      };
+      return { 
+        ...state, 
+        biomes: [...state.biomes, newBiome],
+        currentBiomeId: newBiomeId,
+      };
+    }
+    case "COMPLETE_UPLOAD": {
+      const updatedBiomes = state.biomes.map(b => 
+        b.id === "physics" ? { ...b, isUnlocked: true } : b
+      );
+      return { 
+        ...state, 
+        biomes: updatedBiomes,
+        upload: { 
+          status: "complete", 
+          step: UPLOAD_MESSAGES.length - 1, 
+          message: action.message || "✅ Realm Synthesis Complete!", 
+          progress: 100 
+        } 
+      };
+    }
     case "RESET_UPLOAD":
       return { ...state, upload: DEFAULT_UPLOAD };
 

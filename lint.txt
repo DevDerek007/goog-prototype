@@ -1,0 +1,233 @@
+
+> tmp-next@0.1.0 lint
+> eslint
+
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\dashboard\page.tsx
+  11:29  warning  'CardHeader' is defined but never used  @typescript-eslint/no-unused-vars
+  11:41  warning  'CardTitle' is defined but never used   @typescript-eslint/no-unused-vars
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\lore\page.tsx
+   15:8    warning  'Link' is defined but never used                                 @typescript-eslint/no-unused-vars
+  184:141  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+  184:158  error    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  react/no-unescaped-entities
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx
+  73:37  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:73:37
+  71 |   }, []);// eslint-disable-line react-hooks/exhaustive-deps
+  72 |
+> 73 |   const handleCorrect = useCallback(() => {
+     |                                     ^^^^^^^
+> 74 |     if (!stage) return;
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+> 75 |     dispatch({ type: "ANSWER_CHALLENGE_CORRECT", xp: stage.xpReward });
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+> 76 |   }, [stage, dispatch]);
+     | ^^^^ Could not preserve existing memoization
+  77 |
+  78 |   const handleWrong = useCallback(() => {
+  79 |     if (!stage) return;                                                                                                                                                                                                                                                                                                                                                                                                                                                               react-hooks/preserve-manual-memoization
+  76:7   error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:76:7
+  74 |     if (!stage) return;
+  75 |     dispatch({ type: "ANSWER_CHALLENGE_CORRECT", xp: stage.xpReward });
+> 76 |   }, [stage, dispatch]);
+     |       ^^^^^ This dependency may be modified later
+  77 |
+  78 |   const handleWrong = useCallback(() => {
+  79 |     if (!stage) return;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/preserve-manual-memoization
+  78:35  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:78:35
+  76 |   }, [stage, dispatch]);
+  77 |
+> 78 |   const handleWrong = useCallback(() => {
+     |                                   ^^^^^^^
+> 79 |     if (!stage) return;
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+> 80 |     dispatch({ type: "ANSWER_CHALLENGE_WRONG", hpLoss: stage.hpDamageOnFail });
+     | ^^^^^^^^^^^^^^^^^^^^^^^
+> 81 |   }, [stage, dispatch]);
+     | ^^^^ Could not preserve existing memoization
+  82 |
+  83 |   const handleNextStage = useCallback(() => dispatch({ type: "NEXT_STAGE" }), [dispatch]);
+  84 |   const handleDismissTransition = useCallback(() => dispatch({ type: "HIDE_STAGE_TRANSITION" }), [dispatch]);                                                                                                                                                                                                                                                                                                                                                       react-hooks/preserve-manual-memoization
+  81:7   error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:81:7
+  79 |     if (!stage) return;
+  80 |     dispatch({ type: "ANSWER_CHALLENGE_WRONG", hpLoss: stage.hpDamageOnFail });
+> 81 |   }, [stage, dispatch]);
+     |       ^^^^^ This dependency may be modified later
+  82 |
+  83 |   const handleNextStage = useCallback(() => dispatch({ type: "NEXT_STAGE" }), [dispatch]);
+  84 |   const handleDismissTransition = useCallback(() => dispatch({ type: "HIDE_STAGE_TRANSITION" }), [dispatch]);                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 react-hooks/preserve-manual-memoization
+  87:40  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:87:40
+  85 |   const handleClearFeedback = useCallback(() => dispatch({ type: "CLEAR_FEEDBACK" }), [dispatch]);
+  86 |
+> 87 |   const handleUseAbility = useCallback(() => {
+     |                                        ^^^^^^^
+> 88 |     if (!abilityUsed && stage) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 89 |       dispatch({ type: "USE_ABILITY" });
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 90 |       dispatch({ type: "SET_AURA_MESSAGE", message: stage.narration });
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 91 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 92 |   }, [abilityUsed, stage, dispatch]);
+     | ^^^^ Could not preserve existing memoization
+  93 |
+  94 |   const handleDismissReward = useCallback(() => {
+  95 |     if (currentLevel) dispatch({ type: "COMPLETE_LEVEL", levelId: currentLevel.id });                                                                                                                                                       react-hooks/preserve-manual-memoization
+  92:20  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:92:20
+  90 |       dispatch({ type: "SET_AURA_MESSAGE", message: stage.narration });
+  91 |     }
+> 92 |   }, [abilityUsed, stage, dispatch]);
+     |                    ^^^^^ This dependency may be modified later
+  93 |
+  94 |   const handleDismissReward = useCallback(() => {
+  95 |     if (currentLevel) dispatch({ type: "COMPLETE_LEVEL", levelId: currentLevel.id });                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 react-hooks/preserve-manual-memoization
+  94:43  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This value was memoized in source but not in compilation output.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:94:43
+   92 |   }, [abilityUsed, stage, dispatch]);
+   93 |
+>  94 |   const handleDismissReward = useCallback(() => {
+      |                                           ^^^^^^^
+>  95 |     if (currentLevel) dispatch({ type: "COMPLETE_LEVEL", levelId: currentLevel.id });
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  96 |     dispatch({ type: "DISMISS_REWARD" });
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  97 |     dispatch({ type: "RESET_QUEST" });
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  98 |     router.push("/dashboard");
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+>  99 |   }, [dispatch, router, currentLevel]);
+      | ^^^^ Could not preserve existing memoization
+  100 |
+  101 |   const renderChallenge = () => {
+  102 |     if (!stage) return null;  react-hooks/preserve-manual-memoization
+  99:25  error  Compilation Skipped: Existing memoization could not be preserved
+
+React Compiler has skipped optimizing this component because the existing manual memoization could not be preserved. This dependency may be mutated later, which could cause the value to change unexpectedly.
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\app\quest\page.tsx:99:25
+   97 |     dispatch({ type: "RESET_QUEST" });
+   98 |     router.push("/dashboard");
+>  99 |   }, [dispatch, router, currentLevel]);
+      |                         ^^^^^^^^^^^^ This dependency may be modified later
+  100 |
+  101 |   const renderChallenge = () => {
+  102 |     if (!stage) return null;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             react-hooks/preserve-manual-memoization
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\AuraChat.tsx
+  4:8  warning  'AuraAvatar' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\BattleScene3D.tsx
+    5:17  warning  'Text' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     @typescript-eslint/no-unused-vars
+    5:29  warning  'Environment' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              @typescript-eslint/no-unused-vars
+  182:21  error    Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\BattleScene3D.tsx:182:21
+  180 |     const pos = new Float32Array(30 * 3);
+  181 |     for (let i = 0; i < 30; i++) {
+> 182 |       pos[i * 3] = (Math.random() - 0.5) * 2;
+      |                     ^^^^^^^^^^^^^ Cannot call impure function
+  183 |       pos[i * 3 + 1] = Math.random() * 2;
+  184 |       pos[i * 3 + 2] = (Math.random() - 0.5) * 2;
+  185 |     }  react-hooks/purity
+  183:24  error    Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\BattleScene3D.tsx:183:24
+  181 |     for (let i = 0; i < 30; i++) {
+  182 |       pos[i * 3] = (Math.random() - 0.5) * 2;
+> 183 |       pos[i * 3 + 1] = Math.random() * 2;
+      |                        ^^^^^^^^^^^^^ Cannot call impure function
+  184 |       pos[i * 3 + 2] = (Math.random() - 0.5) * 2;
+  185 |     }
+  186 |     return pos;                         react-hooks/purity
+  184:25  error    Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\BattleScene3D.tsx:184:25
+  182 |       pos[i * 3] = (Math.random() - 0.5) * 2;
+  183 |       pos[i * 3 + 1] = Math.random() * 2;
+> 184 |       pos[i * 3 + 2] = (Math.random() - 0.5) * 2;
+      |                         ^^^^^^^^^^^^^ Cannot call impure function
+  185 |     }
+  186 |     return pos;
+  187 |   }, []);                                                 react-hooks/purity
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\LevelNode.tsx
+  28:44  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\LevelNode.tsx:28:44
+  26 |       initial={{ scale: 0, opacity: 0 }}
+  27 |       animate={{ scale: 1, opacity: 1 }}
+> 28 |       transition={{ type: "spring", delay: Math.random() * 0.3 }}
+     |                                            ^^^^^^^^^^^^^ Cannot call impure function
+  29 |     >
+  30 |       <div className="relative">
+  31 |         {/* Radar ping behind active node */}  react-hooks/purity
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\RaidCard.tsx
+  64:15  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\TopNav.tsx
+  45:13  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\challenges\FlashcardChallenge.tsx
+  29:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\components\challenges\FlashcardChallenge.tsx:29:7
+  27 |     if (answered || disabled) return;
+  28 |     if (timeLeft <= 0) {
+> 29 |       setAnswered(true);
+     |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  30 |       onWrong();
+  31 |       return;
+  32 |     }  react-hooks/set-state-in-effect
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\lib\ai-engine.ts
+  34:7  warning  'MOCK_PCG_LOGS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\Derek Luis Lagadon\Desktop\AI ASEAN\front-end\src\lib\constants.ts
+  3:16  warning  'AdventureStage' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 25 problems (15 errors, 10 warnings)
+

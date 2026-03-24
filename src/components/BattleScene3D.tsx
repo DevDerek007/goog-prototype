@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Text, Html, Environment } from "@react-three/drei";
 import * as THREE from "three";
@@ -86,8 +86,12 @@ function HeroCharacter({ isAttacking, isHurt, heroIcon }: {
 
       {/* Label */}
       <Html position={[0, 2.6, 0]} center style={{ pointerEvents: "none" }}>
-        <div className="text-center">
-          <span className="text-xl">{heroIcon}</span>
+        <div className="text-center flex flex-col items-center justify-center">
+          {heroIcon.startsWith("/") ? (
+            <img src={heroIcon} alt="Hero" className="w-8 h-8 object-contain drop-shadow-md mb-1" />
+          ) : (
+            <span className="text-xl">{heroIcon}</span>
+          )}
           <p className="text-indigo-300 text-[10px] font-black uppercase tracking-widest">Scholar</p>
         </div>
       </Html>
@@ -162,8 +166,12 @@ function EnemyCharacter({ isAttacking, isHurt, enemyIcon, enemyName }: {
 
       {/* Label */}
       <Html position={[0, 2.4, 0]} center style={{ pointerEvents: "none" }}>
-        <div className="text-center">
-          <span className="text-xl">{enemyIcon}</span>
+        <div className="text-center flex flex-col items-center justify-center">
+          {enemyIcon.startsWith("/") ? (
+            <img src={enemyIcon} alt="Enemy" className="w-8 h-8 object-contain drop-shadow-md mb-1" />
+          ) : (
+            <span className="text-xl">{enemyIcon}</span>
+          )}
           <p className="text-red-400 text-[10px] font-black uppercase tracking-widest whitespace-nowrap">{enemyName}</p>
         </div>
       </Html>
@@ -176,7 +184,7 @@ function EnemyCharacter({ isAttacking, isHurt, enemyIcon, enemyName }: {
 function ImpactParticles({ active }: { active: boolean }) {
   const particlesRef = useRef<THREE.Points>(null!);
 
-  const positions = useMemo(() => {
+  const [positions] = useState(() => {
     const pos = new Float32Array(30 * 3);
     for (let i = 0; i < 30; i++) {
       pos[i * 3] = (Math.random() - 0.5) * 2;
@@ -184,7 +192,7 @@ function ImpactParticles({ active }: { active: boolean }) {
       pos[i * 3 + 2] = (Math.random() - 0.5) * 2;
     }
     return pos;
-  }, []);
+  });
 
   useFrame(() => {
     if (!particlesRef.current) return;

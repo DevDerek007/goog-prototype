@@ -23,7 +23,7 @@ export default function AuraChat({ visible, message, className = "" }: AuraChatP
           >
             <div className="w-16 h-16 lg:w-20 lg:h-20 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center border-b-[4px] border-indigo-800 shrink-0 shadow-xl relative overflow-hidden">
               <div className="absolute inset-0 bg-white/10 rounded-2xl backdrop-blur-sm -z-10" />
-              <span className="font-black text-3xl lg:text-4xl text-white drop-shadow-md">🦍</span>
+              <img src="/Goog_Logo/Goog - logo.jpg" alt="Goog Logo" className="w-[60%] h-[60%] object-contain drop-shadow-md" />
             </div>
             <div className="bg-indigo-900/40 border-2 border-indigo-500/50 p-4 rounded-tr-3xl rounded-br-3xl rounded-bl-3xl relative mt-2 shadow-[0_0_30px_rgba(99,102,241,0.2)]">
               <p className="text-indigo-100 font-medium text-sm lg:text-base">

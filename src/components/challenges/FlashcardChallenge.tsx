@@ -26,9 +26,11 @@ export default function FlashcardChallenge({ challenge, onCorrect, onWrong, disa
   useEffect(() => {
     if (answered || disabled) return;
     if (timeLeft <= 0) {
-      setAnswered(true);
-      onWrong();
-      return;
+      const t = setTimeout(() => {
+        setAnswered(true);
+        onWrong();
+      }, 0);
+      return () => clearTimeout(t);
     }
     const timer = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
     return () => clearTimeout(timer);

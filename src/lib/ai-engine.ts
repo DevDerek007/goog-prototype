@@ -3,22 +3,43 @@
 import { useState, useCallback } from "react";
 import type { AIStatus } from "./types";
 
-// ─── Mock Responses (fallback when WebLLM is unavailable) ───
+// ─── Mock Responses (Tutor Philosophy: Socratic & Conceptual) ───
 
-const MOCK_HINTS: Record<string, string> = {
-  default: "Think about what acts like a battery for the cell!",
-  photosynthesis: "Consider how plants convert sunlight into chemical energy.",
-  thermodynamics: "Remember: energy can neither be created nor destroyed.",
-  immune: "Your body has soldiers — white blood cells — always on patrol.",
+const MOCK_HINTS: Record<string, string[]> = {
+  default: [
+    "Instead of the answer, look for the 'power source' in this concept.",
+    "Aura's Wisdom: How does this connect to the previous fragment?",
+    "Think about the purpose — what is this trying to achieve?"
+  ],
+  biology: [
+    "Recall the 'Kithgard Cells' — how do they generate energy?",
+    "If the nucleus is the library, what is the blueprint?",
+    "The cell membrane is like the dungeon gates — what decides who enters?"
+  ],
+  photosynthesis: [
+    "Sunlight is the spark, but what are the ingredients?",
+    "Aura's Guide: Imagine the plant is a solar-powered factory.",
+    "Where is the carbon coming from? Is it from the air or the soil?"
+  ],
 };
 
 const MOCK_BOSS_LOGIC: Record<string, string> = {
-  default: "The boss's statement contains a fundamental misunderstanding of the process.",
+  default: "The boss's statement contains a fundamental misunderstanding of the process. Seek the conceptual link.",
 };
 
 const MOCK_LORE_DESCRIPTIONS: Record<string, string> = {
   default: "A crystallized fragment of understanding, forged in the fires of critical thinking.",
 };
+
+const MOCK_PCG_LOGS: string[] = [
+  "⚡ Initializing Local WebGPU Context...",
+  "🔍 Analyzing Curriculum Structure...",
+  "🧬 Identifying Conceptual Nodes...",
+  "👺 Synthesizing Common Enemies...",
+  "🐉 Forging Level Boss from Core Logic...",
+  "🗺️ Painting World Biomes...",
+  "✅ Realm Compiled - Ready for Exploration."
+];
 
 // ─── Aura Engine Class ───
 
@@ -51,10 +72,10 @@ export class AuraEngine {
 
   async generateHint(topic: string): Promise<string> {
     this.setStatus("generating");
-    // Simulate inference delay
     await new Promise(resolve => setTimeout(resolve, 800));
     this.setStatus("ready");
-    return MOCK_HINTS[topic.toLowerCase()] || MOCK_HINTS.default;
+    const hints = MOCK_HINTS[topic.toLowerCase()] || MOCK_HINTS.default;
+    return hints[Math.floor(Math.random() * hints.length)];
   }
 
   async generateBossLogic(topic: string): Promise<string> {
@@ -69,6 +90,25 @@ export class AuraEngine {
     await new Promise(resolve => setTimeout(resolve, 500));
     this.setStatus("ready");
     return MOCK_LORE_DESCRIPTIONS[fragmentName.toLowerCase()] || MOCK_LORE_DESCRIPTIONS.default;
+  }
+
+  async processCurriculum(fileName: string, onProgress: (msg: string, p: number) => void): Promise<void> {
+    this.setStatus("generating");
+    const dynamicLogs = [
+      `⚡ Initializing WebGPU for ${fileName}...`,
+      `🔍 Extracting Logic from ${fileName}...`,
+      "🧬 Identifying Conceptual Nodes...",
+      "👺 Synthesizing Common Enemies...",
+      `🐉 Forging Boss from ${fileName} Logic...`,
+      "🗺️ Painting World Biomes...",
+      `✅ Realm Compiled from ${fileName} Lore.`
+    ];
+
+    for (let i = 0; i < dynamicLogs.length; i++) {
+      await new Promise(resolve => setTimeout(resolve, 800));
+      onProgress(dynamicLogs[i], ((i + 1) / dynamicLogs.length) * 100);
+    }
+    this.setStatus("ready");
   }
 }
 
@@ -103,7 +143,7 @@ export function useAura() {
       return await engine.generateHint(topic);
     } catch {
       setStatus("offline-fallback");
-      return MOCK_HINTS.default;
+      return MOCK_HINTS.default[0];
     }
   }, [engine]);
 
@@ -125,6 +165,14 @@ export function useAura() {
     }
   }, [engine]);
 
+  const processCurriculum = useCallback(async (fileName: string, onProgress: (msg: string, p: number) => void) => {
+    try {
+      return await engine.processCurriculum(fileName, onProgress);
+    } catch {
+      setStatus("offline-fallback");
+    }
+  }, [engine]);
+
   return {
     status,
     isReady: status === "ready",
@@ -134,5 +182,6 @@ export function useAura() {
     generateHint,
     generateBossLogic,
     generateLoreDescription,
+    processCurriculum,
   };
 }

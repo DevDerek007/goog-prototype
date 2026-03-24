@@ -1,4 +1,4 @@
-// ─── Ascendant Learning: Core Type Definitions ───
+// ─── Goog: Core Type Definitions ───
 
 export type AuraMode = "idle" | "bounce" | "celebrate" | "think";
 export type AuraSize = "sm" | "md" | "lg" | "xl";
@@ -260,8 +260,9 @@ export interface GameState {
 export type GameAction =
   | { type: "SET_AI_STATUS"; status: AIStatus }
   | { type: "START_UPLOAD" }
-  | { type: "ADVANCE_UPLOAD" }
-  | { type: "COMPLETE_UPLOAD" }
+  | { type: "ADVANCE_UPLOAD"; message?: string; progress?: number }
+  | { type: "SYNTHESIZE_REALM"; displayName: string; fileName: string }
+  | { type: "COMPLETE_UPLOAD"; message?: string }
   | { type: "RESET_UPLOAD" }
   | { type: "SET_ACTIVE_QUEST"; quest: Quest }
   | { type: "ANSWER_QUESTION" }
